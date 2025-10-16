@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Os Níveis da Jornada para a Independência Financeira</title>
+    <!-- Carrega Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Tema e Fonte Inter -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'green-base': {
+                            100: '#D1FAE5', // Lightest green for Level 1
+                            200: '#A7F3D0',
+                            300: '#6EE7B7',
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857', // Darkest green for Level 6
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Define a fonte Inter para todo o corpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        /* Estilo para a sombra da pirâmide */
+        .pyramid-shadow {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .pyramid-segment {
+            transition: all 0.3s ease-in-out;
+            transform-origin: center;
+        }
+
+        /* Classe para lista numerada em Markdown para melhor visualização */
+        #gemini-output ol {
+            list-style: decimal inside;
+            padding-left: 1rem;
+        }
+
+        #gemini-output li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="max-w-4xl w-full p-4 md:p-8 bg-white rounded-xl pyramid-shadow">
+        
+        <!-- Título Principal -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 tracking-tight">
+                Os Níveis da Jornada para a Independência Financeira
+            </h1>
+            <p class="text-lg text-gray-500 mt-2">
+                6 Passos Crescentes para a Maestria das suas Finanças.
+            </p>
+        </header>
+
+        <!-- Container da Pirâmide (Invertido para empilhar de baixo para cima) -->
+        <div class="flex flex-col items-center space-y-3">
+            
+            <!-- Nível 6: Independência Total (O Pico) -->
+            <div id="level-6" class="pyramid-segment bg-green-700 text-white w-1/3 md:w-1/6 cursor-default">
+                <h3 class="font-bold text-sm md:text-base">6. Independência Total</h3>
+                <p class="text-xs mt-1 italic">Renda passiva cobre 100% dos custos de vida.</p>
+                <div class="mt-2 text-xs font-semibold p-1 bg-green-800 rounded-md">
+                    META ALCANÇADA!
+                </div>
+            </div>
+
+            <!-- Nível 5: Estilo de Vida Sustentável -->
+            <div id="level-5" class="pyramid-segment bg-green-600 text-white w-2/5 md:w-1/4">
+                <h3 class="font-bold text-sm md:text-base">5. Estilo de Vida Sustentável</h3>
+                <p class="text-xs mt-1 italic">Estilo de vida mantido sem preocupações com dinheiro.</p>
+                <button onclick="generateAdvice(5, 'Estilo de Vida Sustentável: Estilo de vida mantido sem preocupações com dinheiro.')"
+                        class="mt-3 w-full py-2 px-4 bg-white text-green-700 font-semibold rounded-full shadow-lg hover:bg-gray-100 transition duration-150">
+                    Gerar Próximo Passo ✨
+                </button>
+            </div>
+
+            <!-- Nível 4: Liberdade de Escolha -->
+            <div id="level-4" class="pyramid-segment bg-green-500 text-white w-3/5 md:w-1/3">
+                <h3 class="font-bold text-sm md:text-base">4. Liberdade de Escolha</h3>
+                <p class="text-xs mt-1 italic">Investimentos e reservas permitem fazer escolhas flexíveis de vida.</p>
+                <button onclick="generateAdvice(4, 'Liberdade de Escolha: Investimentos e reservas permitem fazer escolhas flexíveis de vida.')"
+                        class="mt-3 w-full py-2 px-4 bg-white text-green-600 font-semibold rounded-full shadow-lg hover:bg-gray-100 transition duration-150">
+                    Gerar Próximo Passo ✨
+                </button>
+            </div>
+
+            <!-- Nível 3: Segurança Financeira -->
+            <div id="level-3" class="pyramid-segment bg-green-400 text-gray-900 w-4/5 md:w-2/5">
+                <h3 class="font-bold text-sm md:text-base">3. Segurança Financeira</h3>
+                <p class="text-xs mt-1 italic">Dívidas quitadas. Fundo de emergência formado.</p>
+                <button onclick="generateAdvice(3, 'Segurança Financeira: Dívidas quitadas e fundo de emergência formado.')"
+                        class="mt-3 w-full py-2 px-4 bg-white text-green-500 font-semibold rounded-full shadow-lg hover:bg-gray-100 transition duration-150">
+                    Gerar Próximo Passo ✨
+                </button>
+            </div>
+
+            <!-- Nível 2: Autossuficiência Básica -->
+            <div id="level-2" class="pyramid-segment bg-green-300 text-gray-900 w-11/12 md:w-1/2">
+                <h3 class="font-bold text-sm md:text-base">2. Autossuficiência Básica</h3>
+                <p class="text-xs mt-1 italic">Capacidade de cobrir despesas essenciais sem ajuda externa.</p>
+                <button onclick="generateAdvice(2, 'Autossuficiência Básica: Capacidade de cobrir despesas essenciais sem ajuda externa.')"
+                        class="mt-3 w-full py-2 px-4 bg-white text-green-400 font-semibold rounded-full shadow-lg hover:bg-gray-100 transition duration-150">
+                    Gerar Próximo Passo ✨
+                </button>
+            </div>
+
+            <!-- Nível 1: Autoconhecimento Financeiro (A Base) -->
+            <div id="level-1" class="pyramid-segment bg-green-200 text-gray-900 w-full md:w-3/5">
+                <h3 class="font-bold text-sm md:text-base">1. Autoconhecimento Financeiro</h3>
+                <p class="text-xs mt-1 italic">Entendimento da situação atual. Definição de metas financeiras claras.</p>
+                <button onclick="generateAdvice(1, 'Autoconhecimento Financeiro: Entendimento da situação atual e definição de metas financeiras claras.')"
+                        class="mt-3 w-full py-2 px-4 bg-white text-green-300 font-semibold rounded-full shadow-lg hover:bg-gray-100 transition duration-150">
+                    Gerar Próximo Passo ✨
+                </button>
+            </div>
+            
+        </div>
+        
+        <!-- NOVO: Analisador de Produtos e Notícias Financeiras -->
+        <section class="mt-10 p-6 bg-purple-100 rounded-xl border-2 border-purple-300">
+            <h2 class="text-xl font-bold text-purple-800 mb-4 text-center">
+                Analisador de Produtos e Notícias Financeiras ✨
+            </h2>
+            <div class="flex flex-col gap-3">
+                <textarea id="complex-text-input" rows="3" 
+                       placeholder="Cole um termo, um produto de investimento complexo (ex: 'CDI', 'Debêntures', 'ETF S&P 500') ou um resumo de uma notícia económica..."
+                       class="flex-grow p-3 border border-purple-300 rounded-lg focus:ring-purple-500 focus:border-purple-500 text-sm"></textarea>
+                <button onclick="analyzeFinancialText()"
+                        class="w-full py-3 px-6 bg-purple-500 text-white font-semibold rounded-lg shadow-md hover:bg-purple-600 transition duration-150">
+                    Simplificar e Analisar Impacto
+                </button>
+                <p class="text-xs text-gray-600 mt-1 text-center">O Gemini simplifica o conceito e explica o impacto no seu investimento.</p>
+            </div>
+        </section>
+
+        <!-- Gerador de Ideias de Renda Extra -->
+        <section class="mt-6 p-6 bg-yellow-100 rounded-xl border-2 border-yellow-300">
+            <h2 class="text-xl font-bold text-yellow-800 mb-4 text-center">
+                Gerador de Ideias de Renda Extra ✨
+            </h2>
+            <div class="flex flex-col gap-3">
+                <textarea id="skills-input" rows="2" 
+                       placeholder="Liste suas habilidades (Ex: Programação web, tradução, cozinhar doces, jardinagem...)"
+                       class="flex-grow p-3 border border-yellow-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500 text-sm"></textarea>
+                <input type="text" id="time-input" placeholder="Quanto tempo livre tem por semana? (Ex: 10 horas, 2 fins de semana por mês)"
+                       class="flex-grow p-3 border border-yellow-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500 text-sm">
+                <button onclick="generateSideHustleIdeas()"
+                        class="w-full py-3 px-6 bg-yellow-500 text-gray-800 font-semibold rounded-lg shadow-md hover:bg-yellow-600 transition duration-150">
+                    Gerar Ideias Lucrativas
+                </button>
+                <p class="text-xs text-gray-600 mt-1 text-center">O Gemini sugere 3 ideias de baixo custo com base nas suas habilidades.</p>
+            </div>
+        </section>
+
+        <!-- Otimizador de Orçamento e Custos -->
+        <section class="mt-6 p-6 bg-green-100 rounded-xl border-2 border-green-300">
+            <h2 class="text-xl font-bold text-green-700 mb-4 text-center">
+                Otimizador de Orçamento e Custos ✨
+            </h2>
+            <div class="flex flex-col gap-3">
+                <textarea id="expense-input" rows="4" 
+                       placeholder="Liste suas 5 principais despesas mensais. Exemplo: Aluguel | 3000 | Fixo; Alimentação | 1500 | Variável; Assinaturas | 150 | Variável (Apenas despesas principais e valores aproximados, por favor)"
+                       class="flex-grow p-3 border border-green-300 rounded-lg focus:ring-green-500 focus:border-green-500 font-mono text-sm"></textarea>
+                <button onclick="optimizeBudget()"
+                        class="w-full py-3 px-6 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-600 transition duration-150">
+                    Analisar e Otimizar Custos
+                </button>
+                <p class="text-xs text-gray-500 mt-1 text-center">Otimização focada em cortes inteligentes e renegociações.</p>
+            </div>
+        </section>
+
+        <!-- Estrategista de Dívidas Inteligente (Debt Strategist) -->
+        <section class="mt-6 p-6 bg-green-100 rounded-xl border-2 border-green-300">
+            <h2 class="text-xl font-bold text-green-700 mb-4 text-center">
+                Estrategista de Dívidas Inteligente ✨
+            </h2>
+            <div class="flex flex-col gap-3">
+                <textarea id="debt-input" rows="4" 
+                       placeholder="Liste suas dívidas (uma por linha) no formato: Nome da Dívida | Montante | Taxa de Juros. Exemplo: Cartão A | 5000 | 15% (Apenas dívidas principais, por favor)"
+                       class="flex-grow p-3 border border-green-300 rounded-lg focus:ring-green-500 focus:border-green-500 font-mono text-sm"></textarea>
+                <button onclick="analyzeDebtStrategy()"
+                        class="w-full py-3 px-6 bg-red-500 text-white font-semibold rounded-lg shadow-md hover:bg-red-600 transition duration-150">
+                    Analisar Estratégia de Quitação
+                </button>
+                <p class="text-xs text-gray-500 mt-1 text-center">A análise sugerirá a melhor estratégia: Bola de Neve (Snowball) ou Avalanche.</p>
+            </div>
+        </section>
+
+        <!-- Análise de Risco Simplificada -->
+        <section class="mt-6 p-6 bg-green-100 rounded-xl border-2 border-green-300">
+            <h2 class="text-xl font-bold text-green-700 mb-4 text-center">
+                Análise de Risco e Alocação ✨
+            </h2>
+            <div class="flex flex-col gap-3">
+                <input type="text" id="investment-goal" placeholder="Ex: Investir para aposentadoria em 20 anos, ou 'Quero dinheiro em 5 anos para um carro'..."
+                       class="flex-grow p-3 border border-green-300 rounded-lg focus:ring-green-500 focus:border-green-500">
+                <button onclick="generateInvestmentSuggestion()"
+                        class="w-full py-3 px-6 bg-green-700 text-white font-semibold rounded-lg shadow-md hover:bg-green-800 transition duration-150">
+                    Gerar Sugestão de Alocação
+                </button>
+            </div>
+        </section>
+
+        <!-- Assistente Financeiro Pessoal (Q&A) -->
+        <section class="mt-6 p-6 bg-green-100 rounded-xl border-2 border-green-300">
+            <h2 class="text-xl font-bold text-green-700 mb-4 text-center">
+                Assistente Financeiro Pessoal ✨
+            </h2>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" id="financial-query" placeholder="Pergunte sobre orçamento, termos, dívidas, etc..."
+                       class="flex-grow p-3 border border-green-300 rounded-lg focus:ring-green-500 focus:border-green-500">
+                <button onclick="askFinancialAssistant()"
+                        class="w-full sm:w-auto py-3 px-6 bg-green-500 text-white font-semibold rounded-lg shadow-md hover:bg-green-600 transition duration-150">
+                    Perguntar
+                </button>
+            </div>
+        </section>
+
+
+        <!-- Área de Saída do Gemini -->
+        <div id="gemini-output" class="mt-6 p-6 bg-gray-100 rounded-xl border border-gray-200 min-h-[100px] flex items-center justify-center">
+            <p id="output-message" class="text-gray-500 italic text-center">
+                Clique em um dos botões "Gerar Próximo Passo ✨", ou use um dos nossos assistentes inteligentes.
+            </p>
+        </div>
+
+        <!-- Footer / Assinatura -->
+        <footer class="mt-8 pt-4 border-t border-gray-100 text-center text-gray-400 text-sm">
+            <p>Criado por António Bengui - Um Guia para a Sua Jornada Financeira.</p>
+        </footer>
+    </div>
+
+    <!-- Lógica JavaScript e Integração Gemini API -->
+    <script>
+        // Variável da API Key (deve ser vazia para o Canvas injetar a chave)
+        const apiKey = "";
+        // URL do modelo
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        // Estilização inicial dos segmentos
+        document.querySelectorAll('.pyramid-segment').forEach((segment, index) => {
+            segment.classList.add('rounded-lg', 'p-4', 'text-center', 'shadow-md', 'transition', 'duration-300', 'ease-in-out', 'hover:shadow-xl');
+        });
+
+        // Função utilitária para buscar com backoff exponencial
+        async function fetchWithExponentialBackoff(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) {
+                        return response;
+                    } else if (response.status === 429 && i < maxRetries - 1) {
+                        // Implementa backoff exponencial
+                        const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        continue;
+                    } else {
+                        throw new Error(`Erro na API: ${response.status} ${response.statusText}`);
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    // Implementa backoff exponencial em caso de erro de rede/outros
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+        }
+
+        // Função para formatar a saída do Gemini (Markdown para HTML)
+        function formatGeminiOutput(adviceText, sources) {
+            let sourcesHtml = '';
+
+            if (sources.length > 0) {
+                sourcesHtml = '<div class="mt-4 pt-3 border-t border-gray-300 text-xs text-gray-500 text-left">';
+                sourcesHtml += '<p class="font-semibold mb-1">Fontes:</p>';
+                sources.slice(0, 3).forEach((source, index) => { // Limita a 3 fontes
+                    sourcesHtml += `<p>${index + 1}. <a href="${source.uri}" target="_blank" class="text-blue-600 hover:text-blue-800 underline">${source.title}</a></p>`;
+                });
+                sourcesHtml += '</div>';
+            }
+
+            // Converter Markdown básico para HTML (Incluindo numeração para ol)
+            let formattedAdvice = adviceText
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // Negrito
+                .replace(/^(#+)\s*(.*)/gm, (match, hashes, content) => { // Títulos
+                    const level = hashes.length + 2;
+                    return `<h${level} class="text-xl font-bold mt-4 mb-2 text-green-700">${content}</h${level}>`;
+                });
+                
+            // Tratamento de Listas
+            // Listas não ordenadas
+            formattedAdvice = formattedAdvice.replace(/^\-\s*(.*)/gm, '<li>$1</li>');
+            let contentHtml = formattedAdvice.includes('<li>') ? `<ul class="list-disc list-inside space-y-1 mt-2">${formattedAdvice}</ul>` : formattedAdvice;
+
+            // Listas ordenadas (numeradas) - A API muitas vezes retorna 1., 2., 3.
+            if (!contentHtml.includes('<li>')) {
+                contentHtml = contentHtml.replace(/^(\d+\.\s)(.*)/gm, '<li>$2</li>');
+                if (contentHtml.includes('<li>')) {
+                     contentHtml = `<ol class="list-decimal list-inside space-y-1 mt-2">${contentHtml}</ol>`;
+                }
+            }
+
+            // Garante que o texto simples seja envolto em <p>
+            if (!contentHtml.startsWith('<h') && !contentHtml.startsWith('<ul') && !contentHtml.startsWith('<ol')) {
+                 contentHtml = `<p class="whitespace-pre-wrap">${contentHtml}</p>`;
+            }
+
+
+            return `<div class="p-4 rounded-lg bg-white shadow-xl text-left">
+                ${contentHtml}
+                ${sourcesHtml}
+            </div>`;
+        }
+        
+        // Função para mostrar o estado de carregamento
+        function showLoadingState(message) {
+            const outputDiv = document.getElementById('gemini-output');
+            outputDiv.classList.remove('justify-start', 'items-start');
+            outputDiv.classList.add('justify-center', 'items-center');
+            outputDiv.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <p class="text-green-600 mt-2">${message}</p>
+                </div>
+            `;
+        }
+        
+        // --- FUNÇÃO 1: COACH DE NÍVEL ---
+        async function generateAdvice(currentLevel, levelDescription) {
+            const nextLevel = currentLevel + 1;
+
+            if (currentLevel >= 6) return;
+            showLoadingState(`O seu coach financeiro (Gemini AI) está elaborando o plano para o Nível ${nextLevel}...`);
+
+            const systemPrompt = `Você é um coach financeiro experiente e motivador. O usuário está no Nível ${currentLevel} (Descrição: ${levelDescription}) e quer avançar para o Nível ${nextLevel}. Forneça conselhos práticos e concisos. A sua resposta deve ser formatada em Markdown, começando com um título: '🎯 Seu Foco para o Nível ${nextLevel}' seguido por três pontos de ação chave (em formato de lista) e uma mensagem final motivacional. Responda no português de Portugal/Brasil.`;
+            
+            const userQuery = `Quais são as ações mais críticas para eu sair do nível ${currentLevel} e alcançar o Nível ${nextLevel} na jornada de independência financeira?`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+                const outputDiv = document.getElementById('gemini-output');
+
+                let adviceText = "Desculpe, não foi possível gerar o conselho neste momento.";
+                let sources = [];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    adviceText = candidate.content.parts[0].text;
+                    
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+
+                outputDiv.innerHTML = formatGeminiOutput(adviceText, sources);
+                outputDiv.classList.add('justify-start', 'items-start');
+
+            } catch (error) {
+                console.error("Erro ao chamar o Gemini API (Coach):", error);
+                document.getElementById('gemini-output').innerHTML = `<p class="text-red-500 text-center">Ocorreu um erro ao gerar o conselho do Coach. Por favor, tente novamente. (${error.message})</p>`;
+            }
+        }
+
+        // --- FUNÇÃO 2: ASSISTENTE FINANCEIRO PESSOAL ---
+        async function askFinancialAssistant() {
+            const queryInput = document.getElementById('financial-query');
+            const userQuery = queryInput.value.trim();
+            const outputDiv = document.getElementById('gemini-output');
+
+            if (userQuery === "") {
+                outputDiv.innerHTML = '<p class="text-red-500 text-center">Por favor, insira sua pergunta.</p>';
+                outputDiv.classList.add('justify-center', 'items-center');
+                return;
+            }
+
+            showLoadingState(`O Assistente está buscando a resposta para: "${userQuery}"...`);
+
+            const systemPrompt = `Você é um assistente financeiro conciso, objetivo e preciso. Responda à pergunta do usuário com clareza, utilizando apenas informações atualizadas. Limite a resposta a um parágrafo ou no máximo três itens de lista se for uma explicação complexa. Use o português de Portugal/Brasil.`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }], 
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                let adviceText = "Desculpe, não consegui encontrar uma resposta precisa para essa pergunta.";
+                let sources = [];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    adviceText = candidate.content.parts[0].text;
+                    
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+
+                outputDiv.innerHTML = formatGeminiOutput(adviceText, sources);
+                outputDiv.classList.add('justify-start', 'items-start');
+                queryInput.value = ''; 
+
+            } catch (error) {
+                console.error("Erro ao chamar o Gemini API (Assistente):", error);
+                document.getElementById('gemini-output').innerHTML = `<p class="text-red-500 text-center">Ocorreu um erro ao gerar a resposta do Assistente. Por favor, tente novamente. (${error.message})</p>`;
+            }
+        }
+
+        // --- FUNÇÃO 3: ANÁLISE DE RISCO E ALOCAÇÃO ---
+        async function generateInvestmentSuggestion() {
+            const queryInput = document.getElementById('investment-goal');
+            const userGoal = queryInput.value.trim();
+            const outputDiv = document.getElementById('gemini-output');
+
+            if (userGoal === "") {
+                outputDiv.innerHTML = '<p class="text-red-500 text-center">Por favor, descreva seu objetivo de investimento (ex: horizonte de tempo).</p>';
+                outputDiv.classList.add('justify-center', 'items-center');
+                return;
+            }
+
+            showLoadingState(`O Consultor de Investimentos (Gemini AI) está analisando seu objetivo...`);
+
+            const systemPrompt = `Você é um consultor de investimentos sênior focado em alocação de ativos, baseado no horizonte temporal e objetivo do usuário. Crie uma sugestão de alocação de ativos (ex: 70% Ações, 30% Renda Fixa) em **tópicos** e explique concisamente o racional. Comece a resposta com um aviso claro: '🚨 **Aviso Importante: Esta não é uma recomendação de investimento formal. Consulte um profissional.**' Responda no português de Portugal/Brasil.`;
+            
+            const userQuery = `Meu objetivo de investimento é: "${userGoal}". Qual seria uma sugestão de alocação de ativos simplificada e por quê?`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                let adviceText = "Desculpe, não foi possível gerar a sugestão de alocação neste momento.";
+                let sources = [];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    adviceText = candidate.content.parts[0].text;
+                    
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+
+                outputDiv.innerHTML = formatGeminiOutput(adviceText, sources);
+                outputDiv.classList.add('justify-start', 'items-start');
+                queryInput.value = ''; 
+
+            } catch (error) {
+                console.error("Erro ao chamar o Gemini API (Alocação):", error);
+                document.getElementById('gemini-output').innerHTML = `<p class="text-red-500 text-center">Ocorreu um erro ao gerar a sugestão de Alocação. Por favor, tente novamente. (${error.message})</p>`;
+            }
+        }
+
+        // --- FUNÇÃO 4: ESTRATEGISTA DE DÍVIDAS INTELIGENTE ---
+        async function analyzeDebtStrategy() {
+            const debtInput = document.getElementById('debt-input');
+            const rawDebts = debtInput.value.trim();
+            const outputDiv = document.getElementById('gemini-output');
+
+            if (rawDebts === "") {
+                outputDiv.innerHTML = '<p class="text-red-500 text-center">Por favor, insira pelo menos uma dívida para análise.</p>';
+                outputDiv.classList.add('justify-center', 'items-center');
+                return;
+            }
+
+            showLoadingState(`O Estrategista de Dívidas (Gemini AI) está analisando seus débitos...`);
+            
+            const debtsList = rawDebts.split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0)
+                .join(', ');
+
+            const systemPrompt = `Você é um estrategista de dívidas. Analise a lista de dívidas fornecida (Nome | Montante | Taxa de Juros). Sugira a melhor estratégia de quitação entre Bola de Neve (Snowball - foco em dívidas menores primeiro) e Avalanche (foco em juros mais altos primeiro). Justifique a escolha e forneça uma dica motivacional para o usuário. A resposta deve ser formatada em Markdown com o título '📊 Sugestão de Estratégia de Dívidas'. Responda no português de Portugal/Brasil.`;
+            
+            const userQuery = `Analise as seguintes dívidas e sugira a melhor estratégia (Snowball ou Avalanche) com base nos princípios financeiros e psicológicos:\n${debtsList}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                tools: [{ "google_search": {} }],
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                let adviceText = "Desculpe, não foi possível analisar suas dívidas neste momento. Verifique se o formato de entrada está correto (Nome | Montante | Juros).";
+                let sources = [];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    adviceText = candidate.content.parts[0].text;
+                    
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+
+                outputDiv.innerHTML = formatGeminiOutput(adviceText, sources);
+                outputDiv.classList.add('justify-start', 'items-start');
+
+            } catch (error) {
+                console.error("Erro ao chamar o Gemini API (Dívidas):", error);
+                document.getElementById('gemini-output').innerHTML = `<p class="text-red-500 text-center">Ocorreu um erro ao gerar a análise de dívidas. Por favor, tente novamente. (${error.message})</p>`;
+            }
+        }
+
+        // --- FUNÇÃO 5: OTIMIZADOR DE ORÇAMENTO E CUSTOS ---
+        async function optimizeBudget() {
+            const expenseInput = document.getElementById('expense-input');
+            const rawExpenses = expenseInput.value.trim();
+            const outputDiv = document.getElementById('gemini-output');
+
+            if (rawExpenses === "") {
+                outputDiv.innerHTML = '<p class="text-red-500 text-center">Por favor, insira suas despesas para análise.</p>';
+                outputDiv.classList.add('justify-center', 'items-center');
+                return;
+            }
+
+            showLoadingState(`O Otimizador de Orçamento (Gemini AI) está analisando seus gastos...`);
+            
+            const expensesList = rawExpenses.split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0)
+                .join(', ');
+
+            const systemPrompt = `Você é um consultor de otimização de orçamentos e custos. Sua tarefa é analisar a lista de despesas fornecida pelo usuário e sugerir três áreas específicas onde cortes ou otimizações são mais viáveis. Para cada área, forneça uma dica prática e concisa (máximo 1 frase). A resposta deve ser formatada em Markdown, com o título '✂️ Sugestões de Otimização de Custos' e uma lista numerada. Responda no português de Portugal/Brasil.`;
+            
+            const userQuery = `Analise minhas despesas mensais e sugira 3 formas de otimizar ou reduzir custos. Minhas despesas são:\n${expensesList}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                tools: [{ "google_search": {} }],
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                let adviceText = "Desculpe, não foi possível analisar suas despesas neste momento. Verifique se o formato de entrada está correto.";
+                let sources = [];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    adviceText = candidate.content.parts[0].text;
+                    
+                    const groundingMetadata = candidate.groundingAttributions;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+
+                outputDiv.innerHTML = formatGeminiOutput(adviceText, sources);
+                outputDiv.classList.add('justify-start', 'items-start');
+                expenseInput.value = '';
+
+            } catch (error) {
+                console.error("Erro ao chamar o Gemini API (Otimização de Custos):", error);
+                document.getElementById('gemini-output').innerHTML = `<p class="text-red-500 text-center">Ocorreu um erro ao gerar a otimização de custos. Por favor, tente novamente. (${error.message})</p>`;
+            }
+        }
+
+        // --- FUNÇÃO 6: GERADOR DE IDEIAS DE RENDA EXTRA (NOVA) ---
+        async function generateSideHustleIdeas() {
+            const skillsInput = document.getElementById('skills-input');
+            const timeInput = document.getElementById('time-input');
+            const userSkills = skillsInput.value.trim();
+            const userTime = timeInput.value.trim();
+            const outputDiv = document.getElementById('gemini-output');
+
+            if (userSkills === "" || userTime === "") {
+                outputDiv.innerHTML = '<p class="text-red-500 text-center">Por favor, insira suas habilidades e o tempo disponível para receber ideias.</p>';
+                outputDiv.classList.add('justify-center', 'items-center');
+                return;
+            }
+
+            showLoadingState(`O Gerador de Renda Extra (Gemini AI) está a criar ideias lucrativas...`);
+            
+            const systemPrompt = `Você é um especialista em empreendedorismo e geração de renda extra com foco em projetos de baixo custo inicial. A sua tarefa é, com base nas informações do utilizador (habilidades e tempo), gerar 3 ideias de renda extra realistas. Para cada ideia, forneça uma breve descrição e os 2 primeiros passos práticos e de baixo custo que o utilizador deve realizar. A resposta deve ser formatada em Markdown com o título '💡 3 Ideias de Renda Extra para Si' e usar listas numeradas e negrito para clareza. Responda no português de Portugal/Brasil.`;
+            
+            const userQuery = `Gere 3 ideias de renda extra para mim, considerando: Habilidades: ${userSkills}. Tempo Disponível: ${userTime}.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                tools: [{ "google_search": {} }],
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                let adviceText = "Desculpe, não foi possível gerar ideias de renda extra neste momento.";
+                let sources = [];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    adviceText = candidate.content.parts[0].text;
+                    
+                    const groundingMetadata = candidate.groundingAttributions;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+
+                outputDiv.innerHTML = formatGeminiOutput(adviceText, sources);
+                outputDiv.classList.add('justify-start', 'items-start');
+                skillsInput.value = '';
+                timeInput.value = '';
+
+            } catch (error) {
+                console.error("Erro ao chamar o Gemini API (Renda Extra):", error);
+                document.getElementById('gemini-output').innerHTML = `<p class="text-red-500 text-center">Ocorreu um erro ao gerar ideias de renda extra. Por favor, tente novamente. (${error.message})</p>`;
+            }
+        }
+
+        // --- FUNÇÃO 7: ANALISADOR DE PRODUTOS E NOTÍCIAS FINANCEIRAS (NOVA) ---
+        async function analyzeFinancialText() {
+            const complexTextInput = document.getElementById('complex-text-input');
+            const userText = complexTextInput.value.trim();
+            const outputDiv = document.getElementById('gemini-output');
+
+            if (userText === "") {
+                outputDiv.innerHTML = '<p class="text-red-500 text-center">Por favor, insira um texto para ser analisado e simplificado.</p>';
+                outputDiv.classList.add('justify-center', 'items-center');
+                return;
+            }
+
+            showLoadingState(`O Analisador Financeiro (Gemini AI) está a simplificar o texto e a analisar o impacto...`);
+            
+            const systemPrompt = `Você é um analista financeiro sênior, especializado em simplificar conceitos complexos. O usuário fornecerá um termo, produto ou notícia financeira. Sua tarefa é: 1. Explicar o conceito ou evento em linguagem simples (máximo de 3 frases). 2. Descrever a implicação prática para o investidor comum (máximo de 2 frases). Mantenha a resposta clara e concisa em Markdown, começando com o título '🔍 Análise Simplificada'. Responda no português de Portugal/Brasil.`;
+            
+            const userQuery = `Simplifique e explique o impacto do seguinte texto financeiro:\n\n"${userText}"`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+                // Grounding é essencial para termos e notícias atuais
+                tools: [{ "google_search": {} }],
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                let adviceText = "Desculpe, não foi possível analisar o texto financeiro neste momento.";
+                let sources = [];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    adviceText = candidate.content.parts[0].text;
+                    
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                }
+
+                outputDiv.innerHTML = formatGeminiOutput(adviceText, sources);
+                outputDiv.classList.add('justify-start', 'items-start');
+                complexTextInput.value = '';
+
+            } catch (error) {
+                console.error("Erro ao chamar o Gemini API (Analisador Financeiro):", error);
+                document.getElementById('gemini-output').innerHTML = `<p class="text-red-500 text-center">Ocorreu um erro ao gerar a análise. Por favor, tente novamente. (${error.message})</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
